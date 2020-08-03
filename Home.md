@@ -1,6 +1,6 @@
 Welcome to the PyVidarDB wiki!
 
-PyVidarDB is the Python binding for [VidarDB](https://github.com/vidardb/vidardb-engine), which is a simple, fast, and persistent key-value store and can store terabytes of data.
+PyVidarDB is the Python binding for [VidarDB](https://github.com/vidardb/vidardb-engine), which is a simple, fast, and persistent key-value store that can store terabytes of data.
 
 ## Basic Usage
 
@@ -38,13 +38,13 @@ To define a bytes variable, simply prepend a `b` to the string. For example, `b"
 
 ### Put
 
-To store a map from a key to value into the database:
+To store a pair of key and value into the database:
 
 ```python
 db.put(b"key1", b"value1")
 ```
 
-It is also possible to store a map from a key to multiple values:
+It is also possible to store a pair of key and multiple values:
 
 ```python
 db.put(b"key2", [b"value1", b"value2", b"value3"])
@@ -80,8 +80,16 @@ db.delete(b"key2")
 To update the value(s) of a key in the database:
 
 ```python
+# Case 1: new values depend on the old values
 value = db.get(b"key1")
 db.put(b"key1", [b"new value"] + value)
+```
+
+Or:
+```python
+# Case 2: replace old values with new values
+db.put(b"key1", [b"new value"])
+
 ```
 
 ### Iterator
@@ -106,10 +114,12 @@ while db_iter.valid():
 
 ### Compact
 
-To make the speed of `get()` faster, you may want to call this method manually after continuous data inserting:
+After continuous data insertion, to make `get()` faster, you may want to call this method manually:
 
 ```python
+# executing a lot of db.put()
 db.compact()
+# db.get() will be faster after db.compact()
 ```
 
 ### Close
