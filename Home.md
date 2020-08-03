@@ -95,6 +95,14 @@ while db_iter.valid():
     db_iter.next()
 ```
 
+### Compact
+
+To make the speed of `get()` faster, you may want to call this method manually after continuous data inserting:
+
+```python
+db.compact()
+```
+
 ### Close
 
 To close the database:
