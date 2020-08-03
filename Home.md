@@ -1,6 +1,6 @@
 Welcome to the PyVidarDB wiki!
 
-PyVidarDB is the Python binding for [VidarDB](https://github.com/vidardb/vidardb-engine), which is a simple and fast key-value store.
+PyVidarDB is the Python binding for [VidarDB](https://github.com/vidardb/vidardb-engine), which is a simple, fast, and persistent key-value store and can store terabytes of data.
 
 ## Basic Usage
 
@@ -26,9 +26,9 @@ opts.ram_size = 1024 * 1024 * 1024
 db.open("./hello_world", opts)
 ```
 
-Available options:
+Available options (These are advanced options, normally you can ignore them):
 
-- ram_size: the RAM size that can be used to store data (default value: 512 * 1024 * 1024)
+- ram_size: the RAM size that can be used to store data, when the data size is larger than the RAM size, the data will be stored in the disk  (default value: 512 * 1024 * 1024)
 - max_background_parallelism: the maximum number of concurrent background compaction jobs (default value: 1)
 
 ### Python byte strings
@@ -75,11 +75,20 @@ Delete a key from the database is very straightforward:
 db.delete(b"key2")
 ```
 
+### Update
+
+To update the value(s) of a key in the database:
+
+```python
+value = db.get(b"key1")
+db.put(b"key1", [b"new value"] + value)
+```
+
 ### Iterator
 
-PyVidarDB only exposes the most commonly used iterator APIs from VidarDB, and also simplify the logic (no need to call seek methods anymore):
+PyVidarDB only exposes the most commonly used iterator APIs from VidarDB:
 
-- valid(): `true` if the iterator is valid, else `false`
+- valid(): `true` if the iterator is valid, else `false` when the iterator points to the next position of the last element
 - key(): return the key for the current entry, which type is `bytes`
 - value(): return the value for the current entry, which type is a list of `bytes`      
 - next(): move to the next entry
